@@ -14,9 +14,29 @@ export const metadata: Metadata = {
   description:
     "A heartfelt digital letter to Carlin—a quiet place where love, gratitude, beautiful memories, and the little moments that shaped a life are preserved forever.",
 
+  applicationName: "Carlin",
+
   icons: {
-    icon: "/icon.svg",
+    icon: [
+      {
+        url: "/favicon.ico",
+      },
+      {
+        url: "/favicon-16x16.png",
+        sizes: "16x16",
+        type: "image/png",
+      },
+      {
+        url: "/favicon-32x32.png",
+        sizes: "32x32",
+        type: "image/png",
+      },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
+
+  manifest: "/site.webmanifest",
 
   openGraph: {
     title: "Carlin — A Letter That Time Couldn't Erase",
@@ -36,7 +56,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f9dce7",
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#bc4c74",
 };
 
 export default function RootLayout({
