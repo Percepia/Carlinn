@@ -44,12 +44,9 @@ export default function Home() {
         </header>
 
         <section className="letterContent">
-          <p className="openingTitle">For You</p>
-
           <p className="opening">
-            To the girl I used to call <strong>Shugarr</strong>,
-          </p>
-
+  To the girl I used to call <strong>Shugarr</strong>,
+</p>
           <div className="paragraphGroup">
             <p>There are people we meet and eventually forget.</p>
 
