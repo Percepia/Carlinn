@@ -33,11 +33,19 @@ export default function Home() {
 
         <header className="letterHeader">
           <p className="eyebrow">A little corner of the internet</p>
-          <h1>For You</h1>
+
+          <h1>Carlin</h1>
+
+          <p className="letterSubtitle">
+            A Letter That Time Couldn&apos;t Erase
+          </p>
+
           <div className="titleLine" aria-hidden="true" />
         </header>
 
         <section className="letterContent">
+          <p className="openingTitle">For You</p>
+
           <p className="opening">
             To the girl I used to call <strong>Shugarr</strong>,
           </p>

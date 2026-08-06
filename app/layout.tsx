@@ -1,35 +1,40 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const siteUrl = "https://carlinn.com";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://carlinn.com"),
+  metadataBase: new URL(siteUrl),
 
   title: {
-    default: "Carlinn",
-    template: "%s | Carlinn",
+    default: "Carlin — A Letter That Time Couldn't Erase",
+    template: "%s | Carlin",
   },
 
   description:
-    "A heartfelt digital letter dedicated to someone unforgettable—a quiet place where love, gratitude, and beautiful memories remain.",
+    "A heartfelt digital letter to Carlin—a quiet place where love, gratitude, beautiful memories, and the little moments that shaped a life are preserved forever.",
 
-  applicationName: "Carlinn",
+  applicationName: "Carlin",
 
   keywords: [
+    "Carlin",
+    "Carlin letter",
+    "letter to Carlin",
+    "Carlin love letter",
     "Carlinn",
-    "heartfelt letter",
-    "digital love letter",
+    "heartfelt digital letter",
+    "romantic letter",
     "beautiful memories",
-    "romantic website",
-    "personal letter",
     "Shugarr",
+    "peacock",
   ],
 
   authors: [{ name: "Anonymous" }],
   creator: "Anonymous",
-  publisher: "Carlinn",
+  publisher: "Carlin",
 
   alternates: {
-    canonical: "/",
+    canonical: siteUrl,
   },
 
   robots: {
@@ -45,25 +50,26 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Carlinn | For You",
+    title: "Carlin — A Letter That Time Couldn't Erase",
     description:
-      "A heartfelt digital letter dedicated to someone unforgettable.",
-    url: "https://carlinn.com",
-    siteName: "Carlinn",
+      "A heartfelt digital letter to Carlin, preserving love, gratitude, beautiful memories, and moments that time could never erase.",
+    url: siteUrl,
+    siteName: "Carlin",
     locale: "en_US",
     type: "website",
   },
 
   twitter: {
     card: "summary",
-    title: "Carlinn | For You",
+    title: "Carlin — A Letter That Time Couldn't Erase",
     description:
-      "A heartfelt digital letter dedicated to someone unforgettable.",
+      "A heartfelt digital letter to Carlin—preserving memories that time could never erase.",
   },
 
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
+    apple: "/icon.svg",
   },
 
   category: "personal",
@@ -78,13 +84,18 @@ export const viewport: Viewport = {
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Carlinn",
-  alternateName: "Carlinn | For You",
-  url: "https://carlinn.com",
+  "@type": "WebPage",
+  name: "Carlin — A Letter That Time Couldn't Erase",
+  headline: "Carlin — A Letter That Time Couldn't Erase",
+  url: siteUrl,
   description:
-    "A heartfelt digital letter dedicated to someone unforgettable—a quiet place where love, gratitude, and beautiful memories remain.",
+    "A heartfelt digital letter to Carlin—a quiet place where love, gratitude, beautiful memories, and the little moments that shaped a life are preserved forever.",
   inLanguage: "en",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Carlin",
+    url: siteUrl,
+  },
   author: {
     "@type": "Person",
     name: "Anonymous",
@@ -104,7 +115,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData),
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
       </body>
