@@ -6,7 +6,10 @@ const siteUrl = "https://carlinn.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
-  title: "Carlin — A Letter That Time Couldn't Erase",
+  title: {
+    default: "Carlin — A Letter That Time Couldn't Erase",
+    template: "%s | Carlin",
+  },
 
   description:
     "A heartfelt digital letter to Carlin—a quiet place where love, gratitude, beautiful memories, and the little moments that shaped a life are preserved forever.",
@@ -37,12 +40,19 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 
   openGraph: {
     title: "Carlin — A Letter That Time Couldn't Erase",
     description:
-      "A heartfelt digital letter to Carlin, preserving memories that time could never erase.",
+      "A heartfelt digital letter to Carlin, preserving love, gratitude, beautiful memories, and moments that time could never erase.",
     url: siteUrl,
     siteName: "Carlin",
     locale: "en_US",
@@ -57,8 +67,17 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: "/icon.svg",
+    icon: [
+      {
+        url: "/icon.svg",
+        type: "image/svg+xml",
+      },
+    ],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
   },
+
+  category: "personal",
 };
 
 export const viewport: Viewport = {
@@ -75,8 +94,17 @@ const structuredData = {
   headline: "Carlin — A Letter That Time Couldn't Erase",
   url: siteUrl,
   description:
-    "A heartfelt digital letter to Carlin—a quiet place where beautiful memories remain.",
+    "A heartfelt digital letter to Carlin—a quiet place where love, gratitude, beautiful memories, and the little moments that shaped a life are preserved forever.",
   inLanguage: "en",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Carlin",
+    url: siteUrl,
+  },
+  author: {
+    "@type": "Person",
+    name: "Anonymous",
+  },
 };
 
 export default function RootLayout({
