@@ -14,48 +14,16 @@ export const metadata: Metadata = {
   description:
     "A heartfelt digital letter to Carlin—a quiet place where love, gratitude, beautiful memories, and the little moments that shaped a life are preserved forever.",
 
-  applicationName: "Carlin",
-
-  keywords: [
-    "Carlin",
-    "Carlin letter",
-    "letter to Carlin",
-    "Carlin love letter",
-    "Carlinn",
-    "heartfelt digital letter",
-    "romantic letter",
-    "beautiful memories",
-    "Shugarr",
-    "peacock",
-  ],
-
-  authors: [{ name: "Anonymous" }],
-  creator: "Anonymous",
-  publisher: "Carlin",
-
-  alternates: {
-    canonical: siteUrl,
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
+  icons: {
+    icon: "/icon.svg",
   },
 
   openGraph: {
     title: "Carlin — A Letter That Time Couldn't Erase",
     description:
-      "A heartfelt digital letter to Carlin, preserving love, gratitude, beautiful memories, and moments that time could never erase.",
+      "A heartfelt digital letter dedicated to Carlin.",
     url: siteUrl,
     siteName: "Carlin",
-    locale: "en_US",
     type: "website",
   },
 
@@ -63,48 +31,12 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Carlin — A Letter That Time Couldn't Erase",
     description:
-      "A heartfelt digital letter to Carlin—preserving memories that time could never erase.",
+      "A heartfelt digital letter dedicated to Carlin.",
   },
-
-  icons: {
-    icon: [
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
-  },
-
-  category: "personal",
 };
 
 export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
   themeColor: "#f9dce7",
-  colorScheme: "light",
-};
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Carlin — A Letter That Time Couldn't Erase",
-  headline: "Carlin — A Letter That Time Couldn't Erase",
-  url: siteUrl,
-  description:
-    "A heartfelt digital letter to Carlin—a quiet place where love, gratitude, beautiful memories, and the little moments that shaped a life are preserved forever.",
-  inLanguage: "en",
-  isPartOf: {
-    "@type": "WebSite",
-    name: "Carlin",
-    url: siteUrl,
-  },
-  author: {
-    "@type": "Person",
-    name: "Anonymous",
-  },
 };
 
 export default function RootLayout({
@@ -114,16 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
-        {children}
-
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-          }}
-        />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

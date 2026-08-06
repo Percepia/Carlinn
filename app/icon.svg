@@ -1,33 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fff2f7"/>
-      <stop offset="100%" stop-color="#edcde0"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe8f1"/>
+      <stop offset="100%" stop-color="#ffd4e6"/>
     </linearGradient>
 
     <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#d65d88"/>
-      <stop offset="100%" stop-color="#9f315b"/>
+      <stop offset="0%" stop-color="#d94b7a"/>
+      <stop offset="100%" stop-color="#a72856"/>
     </linearGradient>
   </defs>
 
-  <rect width="64" height="64" rx="16" fill="url(#background)"/>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
 
   <path
-    d="M32 51C27 46 13 37 13 25C13 18 18 14 24 14C28 14 31 17 32 20C33 17 36 14 40 14C46 14 51 18 51 25C51 37 37 46 32 51Z"
     fill="url(#heart)"
-  />
+    d="M32 52
+       C29 49 14 39 14 26
+       C14 18 20 14 26 14
+       C29 14 31 16 32 18
+       C33 16 35 14 38 14
+       C44 14 50 18 50 26
+       C50 39 35 49 32 52Z"/>
 
   <text
     x="32"
-    y="36"
+    y="37"
     text-anchor="middle"
-    font-family="Georgia, serif"
-    font-size="22"
+    font-size="20"
+    font-family="Georgia"
     font-style="italic"
     font-weight="bold"
-    fill="#ffffff"
-  >
-    C
-  </text>
+    fill="white">C</text>
 </svg>
