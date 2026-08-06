@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,24 +10,27 @@ export const metadata: Metadata = {
   },
 
   description:
-    "A heartfelt letter dedicated to someone unforgettable. A place where memories, gratitude and love are preserved forever.",
+    "A heartfelt digital letter dedicated to someone unforgettable—a quiet place where love, gratitude, and beautiful memories remain.",
+
+  applicationName: "Carlinn",
 
   keywords: [
     "Carlinn",
-    "love",
-    "love letter",
-    "romantic website",
     "heartfelt letter",
+    "digital love letter",
+    "beautiful memories",
+    "romantic website",
+    "personal letter",
     "Shugarr",
-    "peacock",
-    "memories",
-    "personal website",
-    "anonymous letter",
   ],
 
   authors: [{ name: "Anonymous" }],
   creator: "Anonymous",
   publisher: "Carlinn",
+
+  alternates: {
+    canonical: "/",
+  },
 
   robots: {
     index: true,
@@ -35,13 +38,16 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
 
   openGraph: {
-    title: "Carlinn",
+    title: "Carlinn | For You",
     description:
-      "A heartfelt letter dedicated to someone unforgettable.",
+      "A heartfelt digital letter dedicated to someone unforgettable.",
     url: "https://carlinn.com",
     siteName: "Carlinn",
     locale: "en_US",
@@ -49,16 +55,39 @@ export const metadata: Metadata = {
   },
 
   twitter: {
-    card: "summary_large_image",
-    title: "Carlinn",
+    card: "summary",
+    title: "Carlinn | For You",
     description:
-      "A heartfelt letter dedicated to someone unforgettable.",
+      "A heartfelt digital letter dedicated to someone unforgettable.",
   },
 
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+  },
+
+  category: "personal",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#f9dce7",
+  colorScheme: "light",
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Carlinn",
+  alternateName: "Carlinn | For You",
+  url: "https://carlinn.com",
+  description:
+    "A heartfelt digital letter dedicated to someone unforgettable—a quiet place where love, gratitude, and beautiful memories remain.",
+  inLanguage: "en",
+  author: {
+    "@type": "Person",
+    name: "Anonymous",
   },
 };
 
@@ -69,7 +98,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData),
+          }}
+        />
+      </body>
     </html>
   );
 }
