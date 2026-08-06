@@ -1,20 +1,65 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+export const metadata: Metadata = {
+  metadataBase: new URL("https://carlinn.com"),
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+  title: {
+    default: "Carlinn",
+    template: "%s | Carlinn",
+  },
 
-export const metadata = {
-  title: "Carlinn",
-  description: "For You",
+  description:
+    "A heartfelt letter dedicated to someone unforgettable. A place where memories, gratitude and love are preserved forever.",
+
+  keywords: [
+    "Carlinn",
+    "love",
+    "love letter",
+    "romantic website",
+    "heartfelt letter",
+    "Shugarr",
+    "peacock",
+    "memories",
+    "personal website",
+    "anonymous letter",
+  ],
+
+  authors: [{ name: "Anonymous" }],
+  creator: "Anonymous",
+  publisher: "Carlinn",
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+
+  openGraph: {
+    title: "Carlinn",
+    description:
+      "A heartfelt letter dedicated to someone unforgettable.",
+    url: "https://carlinn.com",
+    siteName: "Carlinn",
+    locale: "en_US",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Carlinn",
+    description:
+      "A heartfelt letter dedicated to someone unforgettable.",
+  },
+
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({
@@ -23,11 +68,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
